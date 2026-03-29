@@ -6,7 +6,10 @@ dependencies:
   - pip
   - numpy
   - pandas
+  - pyyaml
   - scikit-learn
+  - scipy
+  - statsmodels
   - matplotlib
   - seaborn
   - jupyterlab
