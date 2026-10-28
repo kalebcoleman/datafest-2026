@@ -1,4 +1,6 @@
-# Patient Journey Analysis Ideas
+# Exploratory analysis notes
+
+These are early hypotheses and possible analysis directions, recorded during project exploration. They are not established findings; consult the final presentation for the competition results.
 
 ## Fast high-signal checks
 

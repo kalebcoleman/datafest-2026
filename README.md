@@ -2,7 +2,7 @@
 
 This repository contains my team's DataFest 2026 work on patient-journey modeling, utilization concentration analysis, social-risk exploration, and geography-based segmentation.
 
-The public version of this repo is intentionally anonymized. The partner organization, source data, and any identifying operational context are withheld until May 8, 2026.
+Our team received the **Best Visualization Award** at NAU's ASA DataFest 2026, including a one-year American Statistical Association membership. The challenge data and partner identity are not included in this repository.
 
 ## Project summary
 
@@ -17,11 +17,11 @@ The final project combined:
 - early-risk prediction for future high utilizers
 - slide-ready figures for the final presentation
 
-The high-level takeaway from the final deck:
+The presentation explored these findings in the challenge dataset:
 
 - healthcare utilization is highly concentrated in a small share of patients
-- early encounter history is predictive of later high utilization
-- social risk domains are strongly associated with future high-utilizer status
+- early encounter history showed predictive signal for later high utilization
+- social risk domains were associated with future high-utilizer status
 
 ## What I built
 
@@ -77,13 +77,9 @@ python -m health_journeys.geo_clustering --help
 python -m health_journeys.future_high_utilizer_model --help
 ```
 
-## Public-sharing note
+## Data and limitations
 
-This repo is meant to be portfolio-safe before the sponsor embargo lifts. That means:
-
-- no raw CSVs, derived private datasets, or organization-specific identifiers
-- no sponsor name in the documentation
-- no unpublished operational details beyond the generic problem framing
+The challenge data and derived private datasets are not included. The scripts require access to appropriate input data; the published figures summarize the competition analysis and should not be interpreted as clinical guidance or evidence of causation.
 
 ## Final presentation
 
@@ -92,10 +88,3 @@ This repo is meant to be portfolio-safe before the sponsor embargo lifts. That m
 | Title slide | Main concentration + modeling result | Social-risk insight |
 | --- | --- | --- |
 | ![Title slide](assets/presentation/slide-01.png) | ![Main result slide](assets/presentation/slide-02.png) | ![Social-risk slide](assets/presentation/slide-03.png) |
-
-## Why this project is worth showing
-
-- It moves beyond descriptive EDA into a full analysis pipeline.
-- The repo shows both analytical thinking and packaging discipline.
-- The code is organized so the core story can be rerun on similar encounter-level datasets.
-- The README and presentation are now safe to share publicly without naming the partner organization early.
