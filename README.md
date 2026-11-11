@@ -88,3 +88,7 @@ The challenge data and derived private datasets are not included. The scripts re
 | Title slide | Main concentration + modeling result | Social-risk insight |
 | --- | --- | --- |
 | ![Title slide](assets/presentation/slide-01.png) | ![Main result slide](assets/presentation/slide-02.png) | ![Social-risk slide](assets/presentation/slide-03.png) |
+
+## License
+
+The code is released under the [MIT License](LICENSE). The presentation and figures are my team's work and are shared for reference; the challenge data is not included.
