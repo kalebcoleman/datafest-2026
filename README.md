@@ -39,17 +39,20 @@ The presentation explored these findings in the challenge dataset:
 - `docs/analysis_ideas.md`: early framing, candidate questions, and story directions
 - `presentation/final-presentation.pdf`: final presentation deck
 - `assets/presentation/`: slide previews used in this README
-- `outputs/`: generated tables and figures placeholder directories
+- `outputs/`: default location for generated tables and figures (contents are git-ignored)
 - `environment.yml`: reproducible conda environment definition
 
 ## Main analysis modules
 
 - `prepare_encounters.py`: standardizes encounter-level data, sorts patient timelines, and creates gap-based labels.
 - `build_encounter_enriched.py`: builds the joined modeling table with patient, provider, diagnosis, department, and SDOH context.
+- `label_high_utilizers.py`: flags encounter rows whose patient falls in the top share of utilizers.
 - `modeling_qa.py`: exports quick missingness, label-rate, and utilization QA tables.
 - `utilization_eda.py`: quantifies concentration, trend patterns, and category mix among high utilizers.
-- `plot_concentration_hero.py`: produces the lead figure used to communicate concentration visually.
+- `plot_concentration_hero.py`: produces the lead figure used to communicate concentration visually. It has no command-line options and plots summary values hard-coded in the script.
+- `plot_style.py`: shared presentation styling and figure-saving helpers used by the plotting modules.
 - `geo_eda.py` and `geo_social_eda.py`: examine burden, stability, and social-risk variation across geographies.
+- `geo_lookup_from_html.py`: extracts GEOID lookup fields from a Census block-group HTML table and joins them to a geography summary.
 - `geo_clustering.py`: groups geographies into utilization archetypes and exports profiles and maps.
 - `geo_cluster_modeling.py`: explains cluster membership and isolates drivers of high-burden geography segments.
 - `future_high_utilizer_model.py`: predicts whether a patient becomes a future top-share high utilizer using only early encounters.
@@ -76,6 +79,12 @@ python -m health_journeys.utilization_eda --help
 python -m health_journeys.geo_clustering --help
 python -m health_journeys.future_high_utilizer_model --help
 ```
+
+Notes on inputs:
+
+- Scripts read CSV or Parquet (Parquet uses `pyarrow`, included in `environment.yml`). `utilization_eda`, `geo_eda`, and `geo_clustering` can also read a DuckDB file via `--table`/`--sql`; that path needs `duckdb` installed separately.
+- `build_encounter_enriched` writes `outputs/tables/encounter_enriched.csv`. Some scripts default to Parquet tables (`outputs/encounter_enriched.parquet`, `outputs/patient_summary.parquet`, `outputs/geo_summary.parquet`) that no script in this repository creates, so pass explicit input paths (for example `--input`, `--patient-summary`, `--geo-summary`) pointing at your local tables.
+- Local data directories such as `data/raw/` and `config/data_paths.yml` are git-ignored.
 
 ## Data and limitations
 

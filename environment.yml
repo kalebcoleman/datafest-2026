@@ -6,6 +6,7 @@ dependencies:
   - pip
   - numpy
   - pandas
+  - pyarrow
   - pyyaml
   - scikit-learn
   - scipy
